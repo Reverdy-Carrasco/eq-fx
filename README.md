@@ -52,7 +52,7 @@ The pack changes no place of the firmware. The unit's EQ keeps all it remembers 
 | `0x11a061e0` | Plays a block of 64 frames, in place |
 | `0x8fca1ed2` | Asks for the mixer's settings to be saved |
 
-**These are calls into the firmware from the audio thread, which open-field's guide advises against.** The three EQ functions allocate nothing, wait for nothing and log nothing, and the firmware runs them on that thread itself. The save is asked from the display thread.
+**These are calls into the firmware from the audio thread, which open-field's guide advises against.** The three EQ functions allocate nothing, wait for nothing and log nothing. The firmware runs the last two on that thread itself, and the first one at the start. The save is asked from the display thread.
 
 The effect stands on `cwo`, whose knobs have the EQ's range and steps. The page is made on the unit from its own `eq.svg` and `lfo_popup.svg`; the pack carries the instructions only.
 
