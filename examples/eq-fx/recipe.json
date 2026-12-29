@@ -1,0 +1,50 @@
+{
+  "about": "The unit's own EQ, the one on the mixer's T2 page, as one more effect in the lists of effects of a synth sound, a drum sound and the master. It runs the firmware's own EQ code on a copy of its own at each place, so it sounds the same bit for bit and leaves the mixer's EQ alone. Same page, same knobs, same clicks. It stands on the unit's cwo, whose knobs have the EQ's travel and steps: without the pack, a sound saved with it plays dry. It changes no place of the firmware and needs the base. OS 1.7.3 only.",
+  "name": "eq fx",
+  "version": 1,
+  "interface": 1,
+  "build": "build_eq_fx",
+  "sources": [
+    "examples/eq-fx/eq-fx.cpp",
+    "examples/eq-fx/eq-fx_pictures.s",
+    "examples/eq-fx/eq-fx_card.s"
+  ],
+  "works_with": [],
+  "serves": [],
+  "exports": [],
+  "pictures": [
+    { "name": "eq_fx.svg", "file": "examples/eq-fx/eq_fx.svg.make" }
+  ],
+  "card": {
+    "level": 10,
+    "frame": "eq_fx_frame",
+    "pick": null,
+    "pictures": true,
+    "input": "eq_fx_input",
+    "asks": [
+      {
+        "kind": "effect",
+        "name": "eq fx",
+        "rides": "cwo",
+        "mono": false,
+        "tails": false,
+        "cycles": 20000,
+        "state_bytes": 192,
+        "state_align": 32,
+        "process": "eq_fx_process",
+        "reset": null,
+        "shown": "eq_fx_shown",
+        "wagons": true,
+        "params": [
+          { "name": "low", "low": 0, "high": 32767, "start": 16384 },
+          { "name": "mid", "low": 0, "high": 32767, "start": 16384 },
+          { "name": "high", "low": 0, "high": 32767, "start": 16384 }
+        ]
+      }
+    ]
+  },
+  "marks": [],
+  "named": true,
+  "sum": true,
+  "path": null
+}
